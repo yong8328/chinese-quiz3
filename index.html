@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>宝可梦成语道馆 · 四年级成语训练</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1b4d1e 0%, #0e3a14 50%, #2a6e2f 100%);
+            font-family: 'Segoe UI', 'Comic Neue', 'Poppins', 'Chalkboard SE', 'Comic Sans MS', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "🍃🌿🍂";
+            font-size: 120px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            opacity: 0.15;
+            pointer-events: none;
+            white-space: pre;
+        }
+
+        body::after {
+            content: "⚡🐣🎒";
+            font-size: 100px;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .game-container {
+            background: rgba(255, 249, 215, 0.97);
+            border-radius: 70px;
+            box-shadow: 0 30px 35px rgba(0, 0, 0, 0.5), inset 0 1px 6px rgba(255, 245, 180, 0.9);
+            max-width: 850px;
+            width: 100%;
+            padding: 20px 28px 35px;
+            border: 6px solid #ffd966;
+            transition: all 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pokemon-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #2b6e2f;
+            border-radius: 100px;
+            padding: 8px 25px;
+            margin-bottom: 22px;
+            box-shadow: inset 0 -2px 0 #1b431e, 0 6px 0 #16501a;
+        }
+
+        .pokemon-header h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            color: #ffec80;
+            text-shadow: 3px 3px 0 #2c5a1e;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .pokeball-icon {
+            font-size: 2.4rem;
+            filter: drop-shadow(2px 2px 0 #cfb500);
+        }
+
+        .name-area {
+            background: #fef0c0;
+            border-radius: 56px;
+            padding: 12px 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 0 #cbae76;
+        }
+
+        .name-area label {
+            font-weight: bold;
+            background: #e33b3b;
+            padding: 7px 22px;
+            border-radius: 40px;
+            color: white;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+
+        #playerName {
+            flex: 2;
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: none;
+            background: white;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: inherit;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.1), 0 1px 2px white;
+            outline: none;
+            color: #2d5720;
+        }
+
+        #startBtn {
+            background: #f5a623;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #2c3e1f;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.08s linear;
+            box-shadow: 0 5px 0 #c46d0a;
+            font-family: inherit;
+        }
+
+        #startBtn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #c46d0a;
+        }
+
+        .quiz-card {
+            background: #fff6e6;
+            border-radius: 65px;
+            padding: 20px 25px 25px;
+            margin: 10px 0;
+            box-shadow: inset 0 0 0 3px #fff6d0, 0 15px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-text {
+            font-size: 1.9rem;
+            font-weight: bold;
+            text-align: center;
+            background: #302c28;
+            color: #ffedb2;
+            padding: 20px 15px;
+            border-radius: 55px;
+            margin-bottom: 35px;
+            word-break: break-word;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.4), 0 3px 0 #5b4c2e;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .option {
+            background: #efe2c1;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.1s;
+            border: 2px solid #dbb762;
+            font-weight: bold;
+        }
+
+        .option:hover {
+            background: #ffefbc;
+            transform: scale(0.98);
+            border-color: #f7b32b;
+        }
+
+        .option input {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #f16529;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #3b2c1a;
+        }
+
+        .next-btn {
+            background: #ff914d;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 14px;
+            width: 100%;
+            border-radius: 60px;
+            margin-top: 30px;
+            color: white;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 6px 0 #b9530e;
+            font-family: inherit;
+        }
+
+        .next-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #b9530e;
+        }
+
+        .status-area {
+            display: flex;
+            justify-content: space-between;
+            background: #3c2e23;
+            color: #ffdb7e;
+            padding: 12px 20px;
+            border-radius: 50px;
+            margin-top: 18px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .reward-area {
+            text-align: center;
+            margin-top: 18px;
+            background: #ffefbf;
+            border-radius: 55px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 20px;
+            opacity: 0.75;
+            color: #f9eec1;
+        }
+
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 15px;
+            }
+            .question-text {
+                font-size: 1.4rem;
+            }
+            .option label {
+                font-size: 1rem;
+            }
+            .pokemon-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container" id="gameApp">
+    <div class="pokemon-header">
+        <span class="pokeball-icon">🍃🎓</span>
+        <h1>成语宝可梦 · 训练家考场</h1>
+        <span class="pokeball-icon">🐢✨</span>
+    </div>
+
+    <div class="name-area">
+        <label>训练家姓名</label>
+        <input type="text" id="playerName" placeholder="请输入你的大名" maxlength="20">
+        <button id="startBtn">⚡ 开始挑战 ⚡</button>
+    </div>
+
+    <div id="quizPanel" style="display: none;">
+        <div class="quiz-card">
+            <div class="question-text" id="questionDisplay">加载题库......</div>
+            <div class="options" id="optionsContainer"></div>
+            <button class="next-btn" id="nextButton">下一题 🧧</button>
+        </div>
+        <div class="status-area">
+            <span>🏆 目前得分: <span id="scoreCount">0</span> / <span id="totalCountSpan">10</span></span>
+            <span>📖 第 <span id="currentQNumber">1</span> 题</span>
+        </div>
+        <div id="rewardMessage" class="reward-area">🌟 完成10道成语挑战，领取宝可梦搭档！ 🌟</div>
+    </div>
+    <footer>💡 每道题都能够让你更懂成语，答对即可得分！通晓成语，收服妙蛙种子~</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 成语题库（10题）
+    // --------------------------------------------------------------
+    const QUESTIONS = [
+        { text: "1️⃣ 小明说话（  ），想到什么说什么，常常不小心得罪人。", correct: "口无遮拦", options: ["口无遮拦", "狂妄自大", "探头探脑"] },
+        { text: "2️⃣ 你虽然获得了第一名，但千万别（  ），免得被人讨厌。", correct: "狂妄自大", options: ["急功近利", "狂妄自大", "小心翼翼"] },
+        { text: "3️⃣ 一向喜欢（  ）的明华，总是想着走捷径赚钱，无法在事业上得到真正的成功。", correct: "急功近利", options: ["目光如豆", "急功近利", "理直气壮"] },
+        { text: "4️⃣ 我们不要做个（  ）的人，只顾眼前利益。要好好规划未来的事情。", correct: "目光如豆", options: ["目光如豆", "狂妄自大", "川流不息"] },
+        { text: "5️⃣ 他做事都（  ），从不大意，因此不曾犯过错误。", correct: "小心翼翼", options: ["探头探脑", "小心翼翼", "理直气壮"] },
+        { text: "6️⃣ 清晨，车子在路上（  ），来往的车辆一辆接着一辆。", correct: "川流不息", options: ["探头探脑", "川流不息", "大饱眼福"] },
+        { text: "7️⃣ 小花的弟弟在门口（  ），探着头望向屋内，不知想要做什么。", correct: "探头探脑", options: ["探头探脑", "小心翼翼", "川流不息"] },
+        { text: "8️⃣ 那位魔术师的表演太精彩了，让全场观众（  ），看得十分过瘾。", correct: "大饱眼福", options: ["大饱眼福", "理直气壮", "口无遮拦"] },
+        { text: "9️⃣ 他（  ）地告诉朋友，自己曾经爬过神山，语气中充满自信。", correct: "理直气壮", options: ["急功近利", "理直气壮", "狂妄自大"] },
+        { text: "🔟 我和玉如从小做什么事都（  ），总是一起学习、一起玩耍，朋友们都羡慕我们的友谊。", correct: "形影不离", options: ["形影不离", "不知不觉", "川流不息"] }
+    ];
+
+    // 游戏状态
+    let currentIndex = 0;
+    let totalScore = 0;
+    let answered = false;
+    let selectedOptionText = null;
+    let gameActive = false;
+    let playerNameSaved = "";
+
+    // DOM 元素
+    const startBtn = document.getElementById('startBtn');
+    const playerNameInput = document.getElementById('playerName');
+    const quizPanel = document.getElementById('quizPanel');
+    const questionDisplay = document.getElementById('questionDisplay');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const nextButton = document.getElementById('nextButton');
+    const scoreCountSpan = document.getElementById('scoreCount');
+    const currentQNumberSpan = document.getElementById('currentQNumber');
+    const totalCountSpan = document.getElementById('totalCountSpan');
+    const rewardMessageDiv = document.getElementById('rewardMessage');
+
+    // ======================== 【重要】请在这里填写您的 Google Apps Script URL ========================
+    // 部署方法：
+    // 1. 打开 https://script.google.com/ 新建项目
+    // 2. 复制下面的 doPost 代码并保存
+    // 3. 部署 → 新建部署 → 类型: Web App → 执行身份: 我 → 允许访问: 任何人
+    // 4. 复制生成的 URL 粘贴到下面的引号中
+    const GOOGLE_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbygxXulfHOMFgeAgWKJWKZSggSxaR_Qng_X1lpKC1bb8dmairC-bu5br5NcoaA1fDPy/exec";   // 例如 "https://script.google.com/macros/s/你的部署ID/exec"
+    // ============================================================================================
+
+    // ---------- 辅助函数 ----------
+    function renderCurrentQuestion() {
+        if (!gameActive && currentIndex >= QUESTIONS.length) return;
+        const qData = QUESTIONS[currentIndex];
+        if (!qData) return;
+        questionDisplay.innerText = qData.text;
+        let optionsHtml = '';
+        const opts = qData.options;
+        for (let i = 0; i < opts.length; i++) {
+            const optVal = opts[i];
+            const isChecked = (selectedOptionText === optVal && answered) ? 'checked' : '';
+            const disabledAttr = answered ? 'disabled' : '';
+            optionsHtml += `
+                <div class="option" data-opt="${optVal.replace(/"/g, '&quot;')}">
+                    <input type="radio" name="quizOption" value="${optVal.replace(/"/g, '&quot;')}" id="opt_${i}" ${isChecked} ${disabledAttr}>
+                    <label for="opt_${i}">${optVal}</label>
+                </div>
+            `;
+        }
+        optionsContainer.innerHTML = optionsHtml;
+
+        if (!answered) {
+            const radioBtns = optionsContainer.querySelectorAll('input[type="radio"]');
+            radioBtns.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    if (answered) return;
+                    selectedOptionText = radio.value;
+                });
+            });
+        } else {
+            const correctAns = qData.correct;
+            const allOptDivs = optionsContainer.querySelectorAll('.option');
+            allOptDivs.forEach(div => {
+                const radio = div.querySelector('input');
+                if (!radio) return;
+                const optTxt = radio.value;
+                if (optTxt === correctAns) {
+                    div.style.backgroundColor = "#b0f3b0";
+                    div.style.border = "2px solid #2e7d32";
+                } else if (radio.checked && optTxt !== correctAns) {
+                    div.style.backgroundColor = "#ffc9c9";
+                    div.style.border = "2px solid #c62828";
+                }
+            });
+        }
+
+        currentQNumberSpan.innerText = currentIndex + 1;
+        scoreCountSpan.innerText = totalScore;
+        totalCountSpan.innerText = QUESTIONS.length;
+    }
+
+    let msgTimeout = null;
+    function flashMessage(msg, bgColorStyle = "#c3e6a5") {
+        rewardMessageDiv.style.backgroundColor = bgColorStyle;
+        rewardMessageDiv.innerHTML = `✨ ${msg} ✨`;
+        if (msgTimeout) clearTimeout(msgTimeout);
+        msgTimeout = setTimeout(() => {
+            if (gameActive && currentIndex < QUESTIONS.length) {
+                rewardMessageDiv.style.backgroundColor = "#ffefbf";
+                rewardMessageDiv.innerHTML = "🍃 继续挑战下一关！ 🍃";
+            }
+        }, 1300);
+    }
+
+    // 提交成绩到 Google Sheet（修复版）
+    function submitScoreToSheet(playerName, correctAmount, totalQuestions) {
+        const record = {
+            timestamp: new Date().toISOString(),
+            playerName: playerName,
+            score: correctAmount,
+            total: totalQuestions,
+            passed: correctAmount >= 5,
+            percent: Math.round((correctAmount / totalQuestions) * 100)
+        };
+
+        // 检查是否配置了有效的 Web App URL
+        if (!GOOGLE_SCRIPT_WEBAPP_URL || GOOGLE_SCRIPT_WEBAPP_URL === "") {
+            console.log("📘 [模拟模式] 成绩记录:", record);
+            alert(`🏆 模拟数据已记录 (控制台查看)\n训练家：${playerName}\n✅ 答对 ${correctAmount}/${totalQuestions} 题\n\n⚙️ 如需真实储存至Google表格，请部署 Apps Script 并填写 GOOGLE_SCRIPT_WEBAPP_URL。`);
+            return;
+        }
+
+        // 真实提交
+        fetch(GOOGLE_SCRIPT_WEBAPP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(record)
+        }).catch(err => {
+            console.warn("提交失败，可能是网络或未部署Web App", err);
+            alert(`⚠️ 网络错误未能提交至表格，但是你的成绩为 ${correctAmount}/${totalQuestions} 分！`);
+        });
+    }
+
+    function finishGame() {
+        gameActive = false;
+        const finalScore = totalScore;
+        const totalQ = QUESTIONS.length;
+        const isPassed = finalScore >= 5;
+
+        submitScoreToSheet(playerNameSaved, finalScore, totalQ);
+
+        let rewardHtml = "";
+        if (isPassed) {
+            rewardHtml = `
+                <div style="font-size: 1.9rem; margin-bottom: 8px;">🎉 高分通过！ 🎉</div>
+                <div style="font-size: 2.3rem;">🐸🍃 妙蛙种子向你跑来！ 🍃🐸</div>
+                <div style="font-size: 3.5rem; line-height: 1.2;">🌱🐸✨</div>
+                <div style="background:#5a8f4c; border-radius: 40px; padding: 5px; margin-top: 10px;">恭喜你成为宝可梦成语大师！ 答对 ${finalScore}/${totalQ} 题</div>
+            `;
+        } else {
+            rewardHtml = `
+                <div style="font-size: 1.8rem;">📖 再努力一下！ 📖</div>
+                <div>你答对了 ${finalScore}/${totalQ} 题，再复习一下成语吧~</div>
+                <div style="margin-top: 8px;">🌟 多读多练，下次就能收服妙蛙种子！ 🌟</div>
+                <div>口无遮拦、狂妄自大、小心翼翼... 记得它们的意思喔！</div>
+            `;
+        }
+        rewardMessageDiv.innerHTML = rewardHtml;
+        rewardMessageDiv.style.backgroundColor = "#e5d6a8";
+        nextButton.disabled = true;
+        nextButton.style.opacity = 0.6;
+    }
+
+    function handleNextOrFinish() {
+        if (!gameActive) return;
+
+        if (!answered) {
+            if (!selectedOptionText) {
+                alert("请先选择一个答案，训练家！⚡");
+                return;
+            }
+            const currentQ = QUESTIONS[currentIndex];
+            const isCorrect = (selectedOptionText === currentQ.correct);
+            if (isCorrect) {
+                totalScore++;
+                scoreCountSpan.innerText = totalScore;
+                flashMessage(`✅ 正确！ +1分 (${selectedOptionText})`, "#b8e2a2");
+            } else {
+                flashMessage(`❌ 正确答案是 “${currentQ.correct}” ，继续加油！`, "#ffcfb0");
+            }
+            answered = true;
+            renderCurrentQuestion();
+            if (currentIndex + 1 === QUESTIONS.length) {
+                nextButton.innerText = "🏁 展示奖励 🏁";
+            } else {
+                nextButton.innerText = "▶ 下一题";
+            }
+            return;
+        }
+
+        if (currentIndex + 1 === QUESTIONS.length) {
+            finishGame();
+        } else {
+            currentIndex++;
+            answered = false;
+            selectedOptionText = null;
+            renderCurrentQuestion();
+            if (currentIndex + 1 === QUESTIONS.length) {
+                nextButton.innerText = "🏁 展示奖励 🏁";
+            } else {
+                nextButton.innerText = "▶ 下一题";
+            }
+        }
+    }
+
+    function startGameFlow() {
+        const nameRaw = playerNameInput.value.trim();
+        if (nameRaw === "") {
+            alert("请填写训练家名字，皮卡丘和妙蛙种子在等你！");
+            return;
+        }
+        playerNameSaved = nameRaw;
+        currentIndex = 0;
+        totalScore = 0;
+        answered = false;
+        selectedOptionText = null;
+        gameActive = true;
+
+        quizPanel.style.display = "block";
+        nextButton.disabled = false;
+        nextButton.style.opacity = 1;
+        nextButton.innerText = "▶ 下一题";
+        rewardMessageDiv.style.backgroundColor = "#ffefbf";
+        rewardMessageDiv.innerHTML = "🍃 选出最合适的成语，每个成语都是你的神奇宝贝！ 🍃";
+        scoreCountSpan.innerText = "0";
+        renderCurrentQuestion();
+    }
+
+    startBtn.addEventListener('click', () => {
+        if (gameActive) {
+            if (confirm("游戏进行中，重新开始会丢失进度，确定重新挑战吗？")) {
+                startGameFlow();
+            }
+        } else {
+            startGameFlow();
+        }
+    });
+
+    nextButton.addEventListener('click', handleNextOrFinish);
+    quizPanel.style.display = "none";
+    totalCountSpan.innerText = QUESTIONS.length;
+</script>
+</body>
+</html>
